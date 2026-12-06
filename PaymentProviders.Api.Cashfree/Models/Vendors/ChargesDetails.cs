@@ -1,0 +1,21 @@
+using Newtonsoft.Json;
+
+namespace PaymentProviders.Api.Cashfree.Models;
+
+public class ChargesDetails
+{
+    [JsonProperty("service_charges")]
+    public decimal? ServiceCharges { get; set; }
+
+    [JsonProperty("service_tax")]
+    public decimal? ServiceTax { get; set; }
+
+    [JsonProperty("amount")]
+    public decimal? Amount { get; set; }
+
+    [JsonProperty("billed_to")]
+    public string? BilledTo { get; set; }
+
+    [JsonProperty("is_postpaid")]
+    public bool? IsPostpaid { get; set; }
+}
