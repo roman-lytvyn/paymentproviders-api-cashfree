@@ -44,7 +44,7 @@ public class CreateOrderRequest
 
     /// <summary>Custom Tags in the form of {"key":"value"} which can be passed for an order. A maximum of 10 tags can be added.</summary>
     [JsonProperty("order_tags")]
-    public Dictionary<string, object>? OrderTags { get; set; }
+    public Dictionary<string, string>? OrderTags { get; set; }
 
     /// <summary>If you have Easy split enabled in your Cashfree account then you can use this option to split the order amount.</summary>
     [JsonProperty("order_splits")]

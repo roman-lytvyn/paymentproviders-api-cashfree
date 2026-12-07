@@ -15,5 +15,5 @@ public class OrderCreateRefundRequestRefundSplitsInner
 
     /// <summary>Custom Tags in the form of {"key":"value"} which can be passed for an order. A maximum of 10 tags can be added.</summary>
     [JsonProperty("tags")]
-    public Dictionary<string, object>? Tags { get; set; }
+    public Dictionary<string, Dictionary<string, dynamic>>? Tags { get; set; }
 }

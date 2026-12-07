@@ -12,5 +12,5 @@ public class ESOrderReconResponseDataInnerOrderSplitsInnerSplitInner
     public decimal? Percentage { get; set; }
 
     [JsonProperty("tags")]
-    public Dictionary<string, object>? Tags { get; set; }
+    public Dictionary<string, dynamic>? Tags { get; set; }
 }

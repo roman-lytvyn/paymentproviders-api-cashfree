@@ -12,7 +12,7 @@ public class SplitOrderReconSuccessResponse
 
     /// <summary>List of refunds associated with the order, if any.</summary>
     [JsonProperty("refunds")]
-    public List<Dictionary<string, object>>? Refunds { get; set; }
+    public List<Dictionary<string, dynamic>>? Refunds { get; set; }
 
     /// <summary>List of vendor settlements associated with the split settlement.</summary>
     [JsonProperty("vendors")]

@@ -8,5 +8,5 @@ public class OfferFilters
 {
     /// <summary>Array of offer_type to be filtered.</summary>
     [JsonProperty("offer_type")]
-    public List<Dictionary<string, object>>? OfferType { get; set; }
+    public List<Dictionary<string, dynamic>>? OfferType { get; set; }
 }

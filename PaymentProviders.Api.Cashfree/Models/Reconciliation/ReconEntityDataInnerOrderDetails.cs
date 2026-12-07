@@ -19,5 +19,5 @@ public class ReconEntityDataInnerOrderDetails
 
     /// <summary>The order tags provided during order creation.</summary>
     [JsonProperty("order_tags")]
-    public Dictionary<string, object>? OrderTags { get; set; }
+    public Dictionary<string, dynamic>? OrderTags { get; set; }
 }

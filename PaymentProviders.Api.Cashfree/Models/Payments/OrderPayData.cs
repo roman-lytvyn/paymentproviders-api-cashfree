@@ -12,7 +12,7 @@ public class OrderPayData
 
     /// <summary>Key value pairs sent as the request body if the payment link requires a form submission instead of a redirect.</summary>
     [JsonProperty("payload")]
-    public Dictionary<string, object>? Payload { get; set; }
+    public Dictionary<string, dynamic>? Payload { get; set; }
 
     /// <summary>Specifies the Content-Type header that should be used when submitting the payload, for example, .</summary>
     [JsonProperty("content_type")]

@@ -24,5 +24,5 @@ public class AdjustVendorBalanceRequest
 
     /// <summary>Provide additional data fields using tags.</summary>
     [JsonProperty("tags")]
-    public Dictionary<string, object>? Tags { get; set; }
+    public Dictionary<string, dynamic>? Tags { get; set; }
 }

@@ -7,7 +7,7 @@ public class OfferValidationsResponsePaymentMethod
 {
     /// <summary>All offers applicable.</summary>
     [JsonProperty("all")]
-    public Dictionary<string, object>? All { get; set; }
+    public Dictionary<string, dynamic>? All { get; set; }
 
     [JsonProperty("card")]
     public CardOffer? Card { get; set; }
@@ -19,7 +19,7 @@ public class OfferValidationsResponsePaymentMethod
     public WalletOffer? App { get; set; }
 
     [JsonProperty("upi")]
-    public Dictionary<string, object>? Upi { get; set; }
+    public Dictionary<string, dynamic>? Upi { get; set; }
 
     [JsonProperty("paylater")]
     public PaylaterOffer? Paylater { get; set; }

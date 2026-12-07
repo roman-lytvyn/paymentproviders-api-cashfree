@@ -30,5 +30,5 @@ public class PaymentEntityPaymentMethod
     public PaymentMethodBankTransferInPaymentsEntityBanktransfer? Banktransfer { get; set; }
 
     [JsonProperty("others")]
-    public Dictionary<string, object>? Others { get; set; }
+    public Dictionary<string, dynamic>? Others { get; set; }
 }

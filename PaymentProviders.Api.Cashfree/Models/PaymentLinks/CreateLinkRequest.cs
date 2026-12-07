@@ -47,7 +47,7 @@ public class CreateLinkRequest
 
     /// <summary>Key-value pair that can be used to store additional information about the entity. Maximum 5 key-value pairs.</summary>
     [JsonProperty("link_notes")]
-    public Dictionary<string, object>? LinkNotes { get; set; }
+    public Dictionary<string, string>? LinkNotes { get; set; }
 
     /// <summary>Payment link meta information object.</summary>
     [JsonProperty("link_meta")]

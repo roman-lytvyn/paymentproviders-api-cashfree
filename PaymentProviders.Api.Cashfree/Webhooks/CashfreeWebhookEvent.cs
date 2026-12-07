@@ -12,5 +12,5 @@ public class CashfreeWebhookEvent
 
 	/// <summary>The object the event is about; its fields depend on <see cref="Type"/>.</summary>
 	[JsonProperty("data")]
-	public JObject? Data { get; set; }
+	public Dictionary<string, dynamic>? Data { get; set; }
 }

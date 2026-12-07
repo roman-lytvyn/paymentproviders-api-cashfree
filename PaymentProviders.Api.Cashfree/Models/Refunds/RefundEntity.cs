@@ -57,7 +57,7 @@ public class RefundEntity
 
     /// <summary>Key-value pair that can be used to store additional information about the entity. Maximum 5 key-value pairs.</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, object>? Metadata { get; set; }
+    public Dictionary<string, dynamic>? Metadata { get; set; }
 
     [JsonProperty("refund_splits")]
     public List<VendorSplit>? RefundSplits { get; set; }
