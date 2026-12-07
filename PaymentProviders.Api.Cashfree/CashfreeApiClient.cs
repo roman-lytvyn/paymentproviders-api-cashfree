@@ -25,6 +25,7 @@ public sealed partial class CashfreeApiClient
 		HttpMessageHandler transportHandler = new CashfreeAuthHandler(settings, innerHandler ?? new HttpClientHandler());
 		var handler = logger != null ? new HttpLoggingHandler(logger, transportHandler) : transportHandler;
 		var httpClient = new HttpClient(handler) { BaseAddress = new Uri(address) };
+		httpClient.DefaultRequestHeaders.UserAgent.Add(new System.Net.Http.Headers.ProductInfoHeaderValue("PaymentProviders.Api.Cashfree", typeof(CashfreeApiClient).Assembly.GetName().Version?.ToString(3)));
 		if (settings.Timeout != null)
 			httpClient.Timeout = settings.Timeout.Value;
 
