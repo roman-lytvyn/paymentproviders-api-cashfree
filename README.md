@@ -2,6 +2,7 @@
 
 [![pipeline status](https://img.shields.io/gitlab/pipeline-status/payments%2Fapi%2Fcashfree?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/cashfree/-/pipelines)
 [![coverage](https://img.shields.io/gitlab/pipeline-coverage/payments%2Fapi%2Fcashfree?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/cashfree/-/pipelines)
+[![endpoints](https://img.shields.io/endpoint?url=https%3A%2F%2Fgit.lytvyn.org%2Fapi%2Fv4%2Fprojects%2Fpayments%252Fapi%252Fcashfree%2Fjobs%2Fartifacts%2Fmain%2Fraw%2FTestResults%2Fendpoints.json%3Fjob%3Dintegration-tests)](https://git.lytvyn.org/payments/api/cashfree/-/jobs/artifacts/main/raw/TestResults/endpoints.txt?job=integration-tests)
 [![NuGet version](https://img.shields.io/nuget/v/PaymentProviders.Api.Cashfree)](https://www.nuget.org/packages/PaymentProviders.Api.Cashfree)
 [![NuGet downloads](https://img.shields.io/nuget/dt/PaymentProviders.Api.Cashfree)](https://www.nuget.org/packages/PaymentProviders.Api.Cashfree)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://git.lytvyn.org/payments/api/cashfree/-/blob/main/LICENSE)
@@ -184,11 +185,21 @@ app.MapPost("/cashfree/webhooks", async (HttpRequest request) =>
         return Results.Unauthorized();
 
     var webhook = CashfreeWebhookVerifier.Parse(body);
-    // queue it and handle it later; payment, refund and settlement events arrive here
+    if (webhook.Type == CashfreeWebhookEventTypes.PaymentSuccess)
+    {
+        var payment = webhook.Data!.Payment!;
+        // fulfil webhook.Data.Order!.OrderId when payment.PaymentStatus is "SUCCESS"
+    }
 
     return Results.Ok();
 });
 ```
+
+The event is a typed object: `Type` is one of the `CashfreeWebhookEventTypes` constants (`PaymentSuccess`, `PaymentFailed`,
+`PaymentUserDropped`, `RefundStatus`, `SettlementSuccess`, `DisputeCreated`, `DisputeUpdated`, `DisputeClosed`,
+`PaymentLink`, `InstrumentActive`), and `Data` holds the order, payment, refund, settlement, dispute or instrument the
+event is about. Members the library does not model are kept in `Data.Other`. To send the events of one order to a
+different URL, set `OrderMeta.NotifyUrl` when creating it.
 
 Verify the body exactly as received: a body that is parsed and written again no longer matches the signature.
 
@@ -220,9 +231,28 @@ var cashfree = new CashfreeApiClient(settings, new ConsoleApiLogger());
 
 The unit tests need no Cashfree account:
 
-```
+```shell
 dotnet test PaymentProviders.Api.Cashfree.UnitTests
 ```
+
+Integration tests call the Cashfree sandbox. They create orders, payments (with the sandbox UPI IDs
+`testsuccess@gocash` and `testfailure@gocash`) and refunds, so they are skipped unless sandbox credentials are
+configured:
+
+| Variable | Meaning |
+|---|---|
+| `CASHFREE_CLIENT_ID` | client id (App ID) of a sandbox account |
+| `CASHFREE_CLIENT_SECRET` | client secret of that account |
+| `CASHFREE_KEY_FILE` | optional, a JSON file with `clientId` and `clientSecret` instead of the two variables |
+| `WEBHOOK_INBOX_URL`, `WEBHOOK_INBOX_TOKEN` | optional, a public inbox that receives real webhooks; without it the delivery tests are skipped |
+
+```shell
+dotnet test PaymentProviders.Api.Cashfree.IntegrationTests
+```
+
+Every endpoint of the client is called, or listed with the reason in `SandboxLimits.cs`; the run writes
+`endpoints.txt` with one line per endpoint, and the endpoints badge above is built from it. Webhook event types that the
+sandbox cannot send are listed with their reason in `WebhookLimits.cs`.
 
 ## License
 
