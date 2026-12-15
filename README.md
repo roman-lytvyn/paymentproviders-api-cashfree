@@ -23,7 +23,11 @@ dotnet add package PaymentProviders.Api.Cashfree
 
 ## Quick start
 
-Find the client id (App ID) and the client secret (Secret Key) in the Cashfree Merchant Dashboard. Create an order:
+1. Sign in to the [Cashfree Merchant Dashboard](https://merchant.cashfree.com/merchants/login). Switch to Test mode for
+   the sandbox.
+2. Open Developers > API Keys ([direct link](https://merchant.cashfree.com/merchants/pg/developers/api-keys)) and
+   generate a key. The page shows the App ID (the client id) and the Secret Key (the client secret).
+3. Create an order:
 
 ```csharp
 using PaymentProviders.Api.Cashfree;
