@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Cashfree.Transport;
 
 namespace PaymentProviders.Api.Cashfree.Models;
 
@@ -57,7 +58,8 @@ public class RefundEntity
 
     /// <summary>Key-value pair that can be used to store additional information about the entity. Maximum 5 key-value pairs.</summary>
     [JsonProperty("metadata")]
-    public Dictionary<string, dynamic>? Metadata { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Metadata { get; set; }
 
     [JsonProperty("refund_splits")]
     public List<VendorSplit>? RefundSplits { get; set; }

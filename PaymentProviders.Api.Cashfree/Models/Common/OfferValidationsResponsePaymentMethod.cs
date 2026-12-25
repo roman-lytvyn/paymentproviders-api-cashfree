@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Cashfree.Transport;
 
 namespace PaymentProviders.Api.Cashfree.Models;
 
@@ -7,7 +8,8 @@ public class OfferValidationsResponsePaymentMethod
 {
     /// <summary>All offers applicable.</summary>
     [JsonProperty("all")]
-    public Dictionary<string, dynamic>? All { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? All { get; set; }
 
     [JsonProperty("card")]
     public CardOffer? Card { get; set; }
@@ -19,7 +21,8 @@ public class OfferValidationsResponsePaymentMethod
     public WalletOffer? App { get; set; }
 
     [JsonProperty("upi")]
-    public Dictionary<string, dynamic>? Upi { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Upi { get; set; }
 
     [JsonProperty("paylater")]
     public PaylaterOffer? Paylater { get; set; }

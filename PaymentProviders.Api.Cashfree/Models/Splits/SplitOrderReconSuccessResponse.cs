@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Cashfree.Transport;
 
 namespace PaymentProviders.Api.Cashfree.Models;
 
@@ -11,8 +12,8 @@ public class SplitOrderReconSuccessResponse
     public SplitOrderReconSuccessResponseSettlement? Settlement { get; set; }
 
     /// <summary>List of refunds associated with the order, if any.</summary>
-    [JsonProperty("refunds")]
-    public List<Dictionary<string, dynamic>>? Refunds { get; set; }
+    [JsonProperty("refunds", ItemConverterType = typeof(FreeFormMapConverter))]
+    public List<Dictionary<string, string>>? Refunds { get; set; }
 
     /// <summary>List of vendor settlements associated with the split settlement.</summary>
     [JsonProperty("vendors")]

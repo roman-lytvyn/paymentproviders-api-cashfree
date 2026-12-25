@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Cashfree.Transport;
 
 namespace PaymentProviders.Api.Cashfree.Models;
 
@@ -19,5 +20,6 @@ public class ReconEntityDataInnerOrderDetails
 
     /// <summary>The order tags provided during order creation.</summary>
     [JsonProperty("order_tags")]
-    public Dictionary<string, dynamic>? OrderTags { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? OrderTags { get; set; }
 }

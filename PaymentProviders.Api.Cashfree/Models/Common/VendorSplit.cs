@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Cashfree.Transport;
 
 namespace PaymentProviders.Api.Cashfree.Models;
 
@@ -20,5 +21,6 @@ public class VendorSplit
 
     /// <summary>Custom Tags in the form of {"key":"value"} which can be passed for an order. A maximum of 10 tags can be added.</summary>
     [JsonProperty("tags")]
-    public Dictionary<string, Dictionary<string, dynamic>>? Tags { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Tags { get; set; }
 }

@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Cashfree.Transport;
 
 namespace PaymentProviders.Api.Cashfree.Models;
 
@@ -12,7 +13,8 @@ public class OrderPayData
 
     /// <summary>Key value pairs sent as the request body if the payment link requires a form submission instead of a redirect.</summary>
     [JsonProperty("payload")]
-    public Dictionary<string, dynamic>? Payload { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Payload { get; set; }
 
     /// <summary>Specifies the Content-Type header that should be used when submitting the payload, for example, .</summary>
     [JsonProperty("content_type")]

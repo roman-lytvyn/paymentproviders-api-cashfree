@@ -40,7 +40,7 @@ public class AccountTests : TestsBase
 			{
 				MinAmount = 10,
 				MaxAllowed = 100,
-				PaymentMethod = new OfferValidationsResponsePaymentMethod { Upi = new Dictionary<string, dynamic> { ["type"] = "upi" } }
+				PaymentMethod = new OfferValidationsResponsePaymentMethod { Upi = new Dictionary<string, string> { ["type"] = "upi" } }
 			}
 		}), "creating offers");
 		Assert.That(Ok(await Api.Offers.GetAsync(created.OfferId!)).OfferId, Is.EqualTo(created.OfferId));

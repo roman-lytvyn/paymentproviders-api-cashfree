@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Cashfree.Transport;
 
 namespace PaymentProviders.Api.Cashfree.Models;
 
@@ -12,5 +13,6 @@ public class ESOrderReconResponseDataInnerOrderSplitsInnerSplitInner
     public decimal? Percentage { get; set; }
 
     [JsonProperty("tags")]
-    public Dictionary<string, dynamic>? Tags { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Tags { get; set; }
 }

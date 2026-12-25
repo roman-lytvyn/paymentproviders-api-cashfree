@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Newtonsoft.Json;
+using PaymentProviders.Api.Cashfree.Transport;
 
 namespace PaymentProviders.Api.Cashfree.Models;
 
@@ -30,5 +31,6 @@ public class PaymentEntityPaymentMethod
     public PaymentMethodBankTransferInPaymentsEntityBanktransfer? Banktransfer { get; set; }
 
     [JsonProperty("others")]
-    public Dictionary<string, dynamic>? Others { get; set; }
+    [JsonConverter(typeof(FreeFormMapConverter))]
+    public Dictionary<string, string>? Others { get; set; }
 }
